@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>akWorks — Design That Commands Attention</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ===== TOKENS ===== */
+:root{
+  --bg:#0d0a08;
+  --bg-soft:#151009;
+  --card:#1a1310;
+  --card-alt:#1c150f;
+  --border:#2b2118;
+  --gold:#f5a623;
+  --gold-light:#ffd580;
+  --whatsapp:#25D366;
+  --text:#f4efe9;
+  --text-dim:#a89e93;
+  --radius:8px;
+  --max-width:1100px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+a{color:inherit;}
+img{max-width:100%;display:block;}
+
+.heading{
+  font-family:'Arial Black','Helvetica Neue',sans-serif;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:-0.01em;
+  line-height:0.95;
+  font-size:2rem;
+}
+
+.accent{color:var(--gold);}
+
+.section-label{
+  display:block;
+  color:var(--gold);
+  font-size:0.75rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.section-label.center{text-align:center;}
+.heading.center{text-align:center;}
+
+.section-intro{
+  color:var(--text-dim);
+  max-width:600px;
+  margin:16px 0 36px;
+}
+
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-block;
+  padding:14px 26px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:700;
+  font-size:0.9rem;
+  text-align:center;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:transform 0.15s ease, opacity 0.15s ease;
+}
+.btn:hover{transform:translateY(-1px);opacity:0.92;}
+.btn-primary{background:var(--gold);color:#1a1310;}
+.btn-secondary{border:1px solid var(--border);color:var(--text);background:transparent;}
+.btn-whatsapp{background:var(--whatsapp);color:#04250f;}
+.btn-full{width:100%;border:none;font-size:1rem;}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(13,10,8,0.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:var(--max-width);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 24px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:1.1rem;
+  text-decoration:none;
+}
+.logo-badge{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  color:#1a1310;font-weight:900;font-size:0.75rem;
+}
+.nav-links{
+  display:flex;
+  gap:28px;
+}
+.nav-links a{
+  text-decoration:none;
+  font-size:0.95rem;
+  opacity:0.85;
+  transition:opacity 0.15s ease, color 0.15s ease;
+}
+.nav-links a:hover{opacity:1;color:var(--gold-light);}
+
+.nav-toggle{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  padding:6px;
+}
+.nav-toggle span{
+  width:22px;height:2px;background:var(--text);
+  transition:transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* ===== HERO ===== */
+.hero{
+  padding:70px 24px 60px;
+  text-align:center;
+}
+.hero-inner{
+  max-width:700px;
+  margin:0 auto;
+}
+.eyebrow{
+  display:inline-block;
+  border:1px solid var(--gold);
+  color:var(--gold-light);
+  border-radius:999px;
+  padding:6px 18px;
+  font-size:0.75rem;
+  letter-spacing:0.08em;
+  margin-bottom:26px;
+}
+.hero-title{font-size:2.6rem;}
+.hero-sub{
+  color:var(--text-dim);
+  max-width:520px;
+  margin:22px auto 0;
+}
+.hero-buttons{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+.hero-card{
+  margin:50px auto 0;
+  max-width:280px;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--card);
+  text-align:left;
+}
+.hero-card img{
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  filter:grayscale(1) contrast(1.05);
+}
+.hero-card-caption{
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.hero-card-caption strong{font-size:0.9rem;}
+.hero-card-caption span{color:var(--gold-light);font-size:0.75rem;letter-spacing:0.05em;}
+
+/* ===== ABOUT ===== */
+.about{
+  padding:70px 24px;
+  max-width:var(--max-width);
+  margin:0 auto;
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:40px;
+  align-items:start;
+}
+.about-copy h2{margin-bottom:20px;font-size:1.9rem;}
+.about-copy p{color:var(--text-dim);margin-bottom:16px;max-width:520px;}
+.about-stats{
+  display:flex;
+  gap:40px;
+  margin-top:28px;
+  padding-top:24px;
+  border-top:1px solid var(--border);
+}
+.stat-num{
+  font-family:'Arial Black',sans-serif;
+  font-weight:900;
+  color:var(--gold);
+  font-size:1.6rem;
+}
+.stat-label{
+  color:var(--text-dim);
+  font-size:0.78rem;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+}
+.about-portrait{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--border);
+}
+.about-portrait img{
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  filter:grayscale(1) contrast(1.05);
+}
+.portrait-caption{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  padding:20px;
+  background:linear-gradient(to top, rgba(13,10,8,0.95), transparent);
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.portrait-caption strong{font-size:1.3rem;}
+.portrait-caption span{color:var(--gold-light);font-size:0.78rem;letter-spacing:0.05em;}
+
+/* ===== CAPABILITIES ===== */
+.capabilities{
+  padding:70px 24px;
+  max-width:var(--max-width);
+  margin:0 auto;
+}
+.capability-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  margin:20px 0 50px;
+}
+.capability-icon{
+  width:44px;height:44px;
+  border-radius:8px;
+  background:rgba(245,166,35,0.12);
+  color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+  margin-bottom:16px;
+}
+.capability-card h3{margin-bottom:10px;}
+.capability-card p{color:var(--text-dim);max-width:640px;}
+
+.tools-label{margin-top:10px;}
+.tools-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px;
+  margin-top:16px;
+}
+.tool-card{
+  position:relative;
+  background:var(--card-alt);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:22px;
+}
+.tool-icon{
+  width:34px;height:34px;
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;
+  font-size:0.85rem;
+  color:#04120a;
+  margin-bottom:20px;
+}
+.tool-icon--canva{background:#3ad2e8;}
+.tool-icon--figma{background:#f24e1e;}
+.tool-icon--corel{background:#2fbf71;}
+.tool-num{
+  position:absolute;
+  top:20px;right:20px;
+  color:var(--border);
+  font-weight:900;
+  font-size:1.6rem;
+  font-family:'Arial Black',sans-serif;
+}
+.tool-card h4{margin-bottom:8px;}
+.tool-card p{color:var(--text-dim);font-size:0.9rem;}
+
+/* ===== PORTFOLIO ===== */
+.portfolio{
+  padding:70px 24px;
+  max-width:var(--max-width);
+  margin:0 auto;
+}
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+}
+.portfolio-item{
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:var(--card);
+}
+.portfolio-item img{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+}
+.portfolio-item figcaption{
+  position:relative;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.portfolio-item .tag{
+  color:var(--gold);
+  font-size:0.7rem;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+}
+.portfolio-item strong{font-size:1rem;}
+.portfolio-item .index{
+  position:absolute;
+  top:14px;right:16px;
+  color:var(--text-dim);
+  font-weight:900;
+  font-family:'Arial Black',sans-serif;
+  opacity:0.5;
+}
+
+/* ===== WHY CHOOSE ===== */
+.why{
+  padding:70px 24px;
+  background:var(--bg-soft);
+  text-align:center;
+}
+.why h2{margin-bottom:50px;font-size:1.9rem;}
+.why-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:36px;
+  max-width:var(--max-width);
+  margin:0 auto;
+}
+.why-icon{
+  width:48px;height:48px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);
+  margin:0 auto 16px;
+  font-size:1.1rem;
+}
+.why-card h4{margin-bottom:8px;}
+.why-card p{color:var(--text-dim);font-size:0.9rem;max-width:320px;margin:0 auto;}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{
+  padding:70px 24px;
+}
+.testimonials h2{margin-bottom:40px;}
+.testimonial-track{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+  max-width:var(--max-width);
+  margin:0 auto;
+}
+.testimonial-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  position:relative;
+}
+.quote-mark{
+  position:absolute;
+  top:14px;right:20px;
+  font-size:2.4rem;
+  color:var(--border);
+  font-family:Georgia,serif;
+}
+.testimonial-card p{color:var(--text-dim);font-size:0.95rem;margin-bottom:20px;}
+.testimonial-card footer strong{display:block;color:var(--gold);font-size:0.9rem;}
+.testimonial-card footer span{color:var(--text-dim);font-size:0.82rem;}
+
+/* ===== CONTACT ===== */
+.contact{
+  padding:70px 24px;
+  max-width:700px;
+  margin:0 auto;
+}
+.contact h2{font-size:2.2rem;margin-bottom:16px;}
+.contact-info{
+  margin:30px 0;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.contact-row{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-decoration:none;
+  padding:12px 0;
+}
+.contact-icon{
+  width:38px;height:38px;
+  border-radius:8px;
+  background:var(--card);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.contact-sub{
+  display:block;
+  color:var(--text-dim);
+  font-size:0.8rem;
+}
+.contact-buttons{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:40px;
+}
+
+.contact-form{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.contact-form label{
+  font-size:0.75rem;
+  letter-spacing:0.06em;
+  color:var(--text-dim);
+  margin-top:14px;
+}
+.contact-form input,
+.contact-form textarea{
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:12px 14px;
+  color:var(--text);
+  font-family:inherit;
+  font-size:0.95rem;
+  resize:vertical;
+}
+.contact-form input:focus,
+.contact-form textarea:focus{
+  outline:2px solid var(--gold);
+  outline-offset:1px;
+}
+.contact-form button{margin-top:22px;}
+.form-status{
+  margin-top:12px;
+  font-size:0.85rem;
+  color:var(--gold-light);
+  min-height:1.2em;
+}
+
+/* ===== FOOTER ===== */
+.site-footer{
+  text-align:center;
+  padding:30px 24px;
+  color:var(--text-dim);
+  font-size:0.8rem;
+  border-top:1px solid var(--border);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width:700px){
+  .hero-title{font-size:3.6rem;}
+  .about-grid{grid-template-columns:1fr 1fr;}
+  .tools-grid{grid-template-columns:repeat(3,1fr);}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(4,1fr);}
+  .testimonial-track{grid-template-columns:repeat(3,1fr);}
+}
+
+@media (max-width:699px){
+  .nav-toggle{display:flex;}
+  .nav-links{
+    position:absolute;
+    top:100%;left:0;right:0;
+    background:var(--bg);
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    padding:16px 24px;
+    gap:16px;
+    display:none;
+  }
+  .nav-links.open{display:flex;}
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none !important;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-badge">AK</div>
+      <span>akWorks</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">OSUN STATE, NIGERIA — REMOTE</span>
+    <h1 class="heading hero-title">
+      DESIGN<br>
+      THAT<br>
+      <span class="accent">COMMANDS</span><br>
+      ATTENTION.
+    </h1>
+    <p class="hero-sub">I'm Akinku Hephzibah, founder of akWorks. I craft bold visual identities, high-impact flyers, and striking designs for brands that refuse to be ignored — working remotely for clients across Nigeria and beyond.</p>
+    <div class="hero-buttons">
+      <a href="#work" class="btn btn-primary">View Selected Work</a>
+      <a href="#contact" class="btn btn-secondary">Start a Project</a>
+    </div>
+    <div class="hero-card">
+      <img src="1.jpg" alt="Akinku Hephzibah, Graphic Designer">
+      <div class="hero-card-caption">
+        <strong>AKINKU HEPHZIBAH</strong>
+        <span>GRAPHIC DESIGNER</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-copy">
+      <h2 class="heading">THE MIND BEHIND <span class="accent">AKWORKS</span></h2>
+      <p>My name is Akinku Hephzibah. Based in Osun State, Nigeria, I work remotely — delivering powerful graphic design to clients wherever they are.</p>
+      <p>akWorks is built on one belief: great design changes how people see a brand. I don't do quiet or forgettable. I craft vibrant brand identities, dynamic flyers, and eye-catching visuals that punch through the noise.</p>
+      <p>Using industry tools like Canva, Figma, and Corel Draw, every project is built with precision, purpose, and creative energy.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">100+</div>
+          <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Remote</div>
+          <div class="stat-label">Works Nationwide</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-portrait">
+      <img src="propic.jpg" alt="Akinku Hephzibah">
+      <div class="portrait-caption">
+        <strong>Akinku Hephzibah</strong>
+        <span>GRAPHIC DESIGNER &amp; FOUNDER</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="capabilities" id="services">
+  <span class="section-label">CAPABILITIES</span>
+  <h2 class="heading">WHAT I DO</h2>
+
+  <div class="capability-card">
+    <div class="capability-icon">✎</div>
+    <h3>Graphic Design</h3>
+    <p>From brand identity to event flyers, social media graphics to typographic posters — I create commanding visuals that make your brand impossible to ignore. Every pixel is intentional, every color is purposeful.</p>
+  </div>
+
+  <span class="section-label tools-label">TOOLS I WORK WITH</span>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-icon tool-icon--canva">C</div>
+      <span class="tool-num">01</span>
+      <h4>Canva</h4>
+      <p>Fast, polished designs for social media, flyers, presentations, and brand content — delivered at speed without sacrificing quality.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon tool-icon--figma">◆</div>
+      <span class="tool-num">02</span>
+      <h4>Figma</h4>
+      <p>Precision UI layouts, brand guides, and collaborative design systems built for modern digital products and visual identities.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon tool-icon--corel">CD</div>
+      <span class="tool-num">03</span>
+      <h4>Corel Draw</h4>
+      <p>Professional vector illustration, print-ready artwork, and detailed graphic compositions with industry-standard precision.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="work">
+  <span class="section-label">PORTFOLIO</span>
+  <h2 class="heading">SELECTED<br>WORK</h2>
+  <p class="section-intro">A collection of bold visual explorations and commercial projects that refuse to be ignored.</p>
+
+  <div class="portfolio-grid">
+    <figure class="portfolio-item">
+      <img src="a.png" alt="akWorks business card design">
+      <figcaption>
+        <span class="tag">BRANDING &amp; PRINT</span>
+        <strong>akWorks Business Card</strong>
+        <span class="index">01</span>
+      </figcaption>
+    </figure>
+    <figure class="portfolio-item">
+      <img src="ike.png" alt="Ikeola Luxury Wears flyer design">
+      <figcaption>
+        <span class="tag">FLYER DESIGN</span>
+        <strong>Ikeola Luxury</strong>
+        <span class="index">02</span>
+      </figcaption>
+    </figure>
+    <figure class="portfolio-item">
+      <img src="3.png" alt="Fresh Kicks poster design">
+      <figcaption>
+        <span class="tag">POSTER DESIGN</span>
+        <strong>Fresh Kicks</strong>
+        <span class="index">03</span>
+      </figcaption>
+    </figure>
+    <figure class="portfolio-item">
+      <img src="2.png" alt="iFrame Design typography poster">
+      <figcaption>
+        <span class="tag">TYPOGRAPHY</span>
+        <strong>i Frame Design</strong>
+        <span class="index">04</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="why">
+  <h2 class="heading">WHY CHOOSE <span class="accent">AKWORKS</span></h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <h4>Creative Freedom</h4>
+      <p>We don't do templates. Every design is built from the ground up to reflect your unique DNA.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏅</div>
+      <h4>Professional Quality</h4>
+      <p>Industry-standard precision across typography, color theory, and layout composition.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⏱</div>
+      <h4>Fast Delivery</h4>
+      <p>In the fast-paced world of marketing, speed is a weapon. We deliver impact without the wait.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛡</div>
+      <h4>Client Satisfaction</h4>
+      <p>Your vision, amplified. We collaborate closely to ensure the final output exceeds expectations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <span class="section-label center">SOCIAL PROOF</span>
+  <h2 class="heading center">WORD ON THE STREET</h2>
+
+  <div class="testimonial-track" id="testimonialTrack">
+    <blockquote class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <p>akWorks took our streetwear brand from looking like a local shop to an international heavyweight. The typography and color work on our campaign were absolutely lethal.</p>
+      <footer>
+        <strong>Chuka E.</strong>
+        <span>Founder, Kicks Nation Nigeria</span>
+      </footer>
+    </blockquote>
+    <blockquote class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <p>Hephzibah understands the psychology of attention. The visuals she created for our brand stopped people mid-scroll. Outstanding quality every time.</p>
+      <footer>
+        <strong>Amara N.</strong>
+        <span>Marketing Director, Zeno Tech</span>
+      </footer>
+    </blockquote>
+    <blockquote class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <p>Finding a remote designer who delivers premium quality with real urgency is rare. akWorks is my go-to for every major launch — fast, professional, and consistent.</p>
+      <footer>
+        <strong>Tunde O.</strong>
+        <span>Creative Lead, Vibe Studios</span>
+      </footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2 class="heading">LET'S BUILD<br><span class="accent">SOMETHING</span></h2>
+  <p class="section-intro">Ready to make your brand impossible to ignore? Reach out by phone, WhatsApp, or email — I work remotely and I'm always ready to get started.</p>
+
+  <div class="contact-info">
+    <a href="mailto:akinbadehephzibah@gmail.com" class="contact-row">
+      <span class="contact-icon">✉</span>
+      akinbadehephzibah@gmail.com
+    </a>
+    <a href="tel:08147392759" class="contact-row">
+      <span class="contact-icon">☎</span>
+      08147392759
+    </a>
+    <div class="contact-row">
+      <span class="contact-icon">📍</span>
+      <div>
+        Osun State, Nigeria
+        <span class="contact-sub">Available for remote work nationwide</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-buttons">
+    <a href="https://wa.me/2348147392759" target="_blank" rel="noopener" class="btn btn-whatsapp">Chat on WhatsApp</a>
+    <a href="tel:08147392759" class="btn btn-secondary">Call Now</a>
+  </div>
+
+  <form class="contact-form" id="contactForm">
+    <label for="name">YOUR NAME</label>
+    <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+
+    <label for="email">EMAIL ADDRESS</label>
+    <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+
+    <label for="details">PROJECT DETAILS</label>
+    <textarea id="details" name="details" rows="5" placeholder="Tell me about your brand..." required></textarea>
+
+    <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+    <p class="form-status" id="formStatus" role="status"></p>
+  </form>
+</section>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> akWorks — Akinku Hephzibah. All rights reserved. Osun State, Nigeria.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
